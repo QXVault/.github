@@ -1,35 +1,41 @@
 # QXV — Quantum X Vault
 
-> Квантовая ИИ-криптовалюта: сеть, контракты, биржи, инфраструктура.
-> Доказано математикой. Защищено физикой. Проверено формально.
+> Квантовая ИИ-криптовалюта: сеть, контракты, биржи, кошелёк, мессенджер, NFT, фиат, формальная верификация.
+> **Доказано математикой. Защищено физикой. Проверено формально.**
 
-## Что мы строим
+## Что уже работает (Stage 0, декабрь 2026)
 
-QXV — не форк Ethereum или Bitcoin. Это новая экосистема, спроектированная под квантово-агентную эпоху:
+- **Контракты:** 9 контрактов (QC20, QC721, wQXV, Clin, NameRegistry, Commitments, PolicyRegistry, P2PEscrow, OfframpEscrow) + DeployScript + AttackSim — **225 тестов**
+- **Сервисы:** 7 Rust (policy, fiat-gateway, chat, exchange, p2p, dex, bridge) + 1 Python (qrng-oracle) — **106 тестов**
+- **SDK:** TypeScript (client + fiat) — **14 тестов**
+- **Frontend:** explorer (7 страниц + RPC mock + Vitest 7), nft (marketplace mock) — **Next.js 16.5.3, 0 vulns**
+- **Формалка:** A1–A5, TLA+ (I1/I5/I6), Coq (I2), **Z3: I4, I7, I8 — proven (unsat)**
+- **Инфра:** Terraform (Hetzner, 15 нод) + 9 Helm-чартов
 
-- **Квантовая броня** — PQC (ML-DSA) + zk-STARK
-- **Квантовая честность** — NTRU-VRF + commit-reveal
-- **Квантовая автономия** — двухслойная политика для ИИ-агентов
-- **Нераскрываемый секрет** — commit-to-future + Merkle paths
-- **Проверяемая защита** — формальные инварианты I1–I8
-- **Атака-устойчивость** — GRANDPA + чекпоинты + мониторинг
+**Итого:** 19 репозиториев, **~360 тестов**, 3 доказанных инварианта, все CI зелёные.
 
-## Репозитории
+## Пять столпов защиты
 
-| Слой | Репо |
-|------|------|
-| Ядро | [`qxv-core`](https://github.com/QXVault/qxv-core) · [`qxv-zkvm`](https://github.com/QXVault/qxv-zkvm) |
-| Протокол | [`qxv-contracts`](https://github.com/QXVault/qxv-contracts) · [`qxv-sdk`](https://github.com/QXVault/qxv-sdk) · [`qxv-qrng-oracle`](https://github.com/QXVault/qxv-qrng-oracle) · [`qxv-policy-service`](https://github.com/QXVault/qxv-policy-service) |
-| Финансы | [`qxv-dex`](https://github.com/QXVault/qxv-dex) · [`qxv-exchange`](https://github.com/QXVault/qxv-exchange) · [`qxv-p2p`](https://github.com/QXVault/qxv-p2p) · [`qxv-bridge`](https://github.com/QXVault/qxv-bridge) · [`qxv-nft`](https://github.com/QXVault/qxv-nft) |
-| Фиат | [`qxv-fiat-gateway`](https://github.com/QXVault/qxv-fiat-gateway) |
-| Приложения | [`qxv-wallet`](https://github.com/QXVault/qxv-wallet) · [`qxv-chat`](https://github.com/QXVault/qxv-chat) · [`qxv-explorer`](https://github.com/QXVault/qxv-explorer) |
-| Инфра | [`qxv-infra`](https://github.com/QXVault/qxv-infra) · [`qxv-docs`](https://github.com/QXVault/qxv-docs) · [`qxv-formal`](https://github.com/QXVault/qxv-formal) |
+- 🛡️ **Квантовая броня** — PQC (ML-DSA production) + zk-STARK
+- 🎲 **Квантовая честность** — NTRU-VRF + commit-reveal
+- 🤖 **Квантовая автономия** — двухслойная политика ИИ-агентов
+- 🔐 **Нераскрываемый секрет** — commit-to-future + Merkle + reveal_epoch
+- ✅ **Проверяемая защита** — формальные инварианты I1–I8
 
-## Статус
+## Навигация
 
-🟡 Этап 0: Фундамент — документация, спецификация, бренд, формальные модели.
+| Слой | Репозитории |
+|------|-------------|
+| **Ядро** | [`qxv-core`](https://github.com/QXVault/qxv-core) · [`qxv-zkvm`](https://github.com/QXVault/qxv-zkvm) *(ждут ПК)* |
+| **Протокол** | [`qxv-contracts`](https://github.com/QXVault/qxv-contracts) · [`qxv-sdk`](https://github.com/QXVault/qxv-sdk) · [`qxv-qrng-oracle`](https://github.com/QXVault/qxv-qrng-oracle) · [`qxv-policy-service`](https://github.com/QXVault/qxv-policy-service) |
+| **Финансы** | [`qxv-dex`](https://github.com/QXVault/qxv-dex) · [`qxv-exchange`](https://github.com/QXVault/qxv-exchange) · [`qxv-p2p`](https://github.com/QXVault/qxv-p2p) · [`qxv-bridge`](https://github.com/QXVault/qxv-bridge) · [`qxv-nft`](https://github.com/QXVault/qxv-nft) |
+| **Фиат** | [`qxv-fiat-gateway`](https://github.com/QXVault/qxv-fiat-gateway) |
+| **Приложения** | [`qxv-wallet`](https://github.com/QXVault/qxv-wallet) *(ждёт ПК)* · [`qxv-chat`](https://github.com/QXVault/qxv-chat) · [`qxv-explorer`](https://github.com/QXVault/qxv-explorer) |
+| **Инфра** | [`qxv-infra`](https://github.com/QXVault/qxv-infra) · [`qxv-formal`](https://github.com/QXVault/qxv-formal) · [`qxv-docs`](https://github.com/QXVault/qxv-docs) |
 
-## Ссылки
+## Быстрый вход
 
-- Мастер-документ: `docs/architecture.md` в [`qxv-docs`](https://github.com/QXVault/qxv-docs)
-- Лицензия: MIT (будет добавлена на этапе testnet)
+- 📋 [PROJECT_SUMMARY.md](https://github.com/QXVault/qxv-docs/blob/main/PROJECT_SUMMARY.md) — единый обзор
+- 📊 [STATUS.md](https://github.com/QXVault/qxv-docs/blob/main/STATUS.md) — полный снимок + ключевые решения
+- ⚙️ [CONFIGURATION.md](https://github.com/QXVault/qxv-docs/blob/main/CONFIGURATION.md) — env-переменные, адреса
+- 🗺️ [30-roadmap.md](https://github.com/QXVault/qxv-docs/blob/main/docs/30-roadmap.md) — дорожная карта
